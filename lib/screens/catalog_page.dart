@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 
 import '../models/book.dart';
@@ -12,15 +14,36 @@ class CatalogPage extends StatefulWidget {
 }
 
 class _CatalogPageState extends State<CatalogPage> {
+  static const _topics = [
+    'fantasy',
+    'adventure',
+    'history',
+    'science',
+    'philosophy',
+    'romance',
+    'mystery',
+    'art',
+    'poetry',
+    'technology',
+    'cooking',
+    'travel',
+  ];
+
   final _service = BookService();
-  final _controller = TextEditingController(text: 'flutter');
-  String _query = 'flutter';
+  final _controller = TextEditingController();
+  final _random = Random();
+
+  String _query = ''; // kosong = tampilan rekomendasi
+  String _topic = '';
   late Future<List<Book>> _books;
+
+  bool get _isHome => _query.isEmpty;
 
   @override
   void initState() {
     super.initState();
-    _books = _service.searchBooks(_query);
+    _topic = _pickTopic();
+    _books = _load();
   }
 
   @override
@@ -29,19 +52,32 @@ class _CatalogPageState extends State<CatalogPage> {
     super.dispose();
   }
 
+  String _pickTopic() => _topics[_random.nextInt(_topics.length)];
+
+  Future<List<Book>> _load() => _isHome
+      ? _service.randomBooks(_topic)
+      : _service.searchBooks(_query);
+
   void _search() {
     final q = _controller.text.trim();
-    if (q.isEmpty) return;
     FocusScope.of(context).unfocus();
     setState(() {
       _query = q;
-      _books = _service.searchBooks(q);
+      if (q.isEmpty) _topic = _pickTopic(); // kembali ke rekomendasi
+      _books = _load();
+    });
+  }
+
+  void _shuffle() {
+    setState(() {
+      _topic = _pickTopic();
+      _books = _load();
     });
   }
 
   void _reload() {
     setState(() {
-      _books = _service.searchBooks(_query);
+      _books = _load();
     });
   }
 
@@ -68,6 +104,25 @@ class _CatalogPageState extends State<CatalogPage> {
               ),
             ),
           ),
+          if (_isHome)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      'Rekomendasi: $_topic',
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
+                  ),
+                  TextButton.icon(
+                    onPressed: _shuffle,
+                    icon: const Icon(Icons.shuffle),
+                    label: const Text('Acak lagi'),
+                  ),
+                ],
+              ),
+            ),
           Expanded(
             child: FutureBuilder<List<Book>>(
               future: _books,
@@ -116,7 +171,9 @@ class _CatalogPageState extends State<CatalogPage> {
       child: Padding(
         padding: const EdgeInsets.all(24),
         child: Text(
-          'Buku untuk "$_query" tidak ditemukan.\nCoba kata kunci lain.',
+          _isHome
+              ? 'Belum ada rekomendasi.\nCoba tekan "Acak lagi".'
+              : 'Buku untuk "$_query" tidak ditemukan.\nCoba kata kunci lain.',
           textAlign: TextAlign.center,
         ),
       ),

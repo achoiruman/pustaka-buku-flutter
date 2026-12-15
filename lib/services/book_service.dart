@@ -1,3 +1,4 @@
+import 'dart:math';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart' show kIsWeb;
@@ -15,10 +16,15 @@ class BookService {
       ? const {}
       : const {'User-Agent': 'PustakaBuku/1.0 (cqotada@gmail.com)'};
 
-  Future<List<Book>> searchBooks(String query, {int limit = 20}) async {
+Future<List<Book>> searchBooks(
+    String query, {
+    int limit = 20,
+    int page = 1,
+  }) async {
     final uri = Uri.https(_host, '/search.json', {
       'q': query,
       'limit': '$limit',
+      'page': '$page',
       'fields':
           'key,title,author_name,first_publish_year,cover_i,edition_count',
     });
@@ -31,7 +37,11 @@ class BookService {
         .map((e) => Book.fromJson(e as Map<String, dynamic>))
         .toList();
   }
-
+  /// Buku rekomendasi: topik tertentu, halaman hasil diacak (1-5).
+  Future<List<Book>> randomBooks(String topic, {int limit = 24}) {
+    final page = Random().nextInt(5) + 1;
+    return searchBooks(topic, limit: limit, page: page);
+  }
   /// Mengambil deskripsi dari detail work, misalnya key = /works/OL27448W
   Future<String?> fetchDescription(String workKey) async {
     final uri = Uri.https(_host, '$workKey.json');
