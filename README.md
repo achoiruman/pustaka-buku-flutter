@@ -111,7 +111,13 @@ Collection ada di folder [`postman/`](postman/).
 | 6 | Retry | Data tampil setelah koneksi kembali | ![Retry](screenshots/app-retry.png) |
 | 7 | Responsif | Jumlah kolom grid mengikuti lebar jendela | ![Responsif](screenshots/app-responsif.png) |
 
-Analisis statis:
+### Analisis statis
+
+Perintah: `flutter analyze`
+
+Hasil: `No issues found!`
+
+Analisis memakai aturan `flutter_lints` dari file `analysis_options.yaml`, yang memeriksa null safety, import tak terpakai, dan praktik penulisan widget.
 
 ![flutter analyze](screenshots/flutter-analyze.png)
 
