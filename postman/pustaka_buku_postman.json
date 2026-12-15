@@ -1,0 +1,93 @@
+{
+  "info": {
+    "_postman_id": "92cbb892-584f-4817-9487-14ba2f0e98ed",
+    "name": "Pustaka Buku - Open Library",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60860912",
+    "_collection_link": "https://go.postman.co/collection/60860912-92cbb892-584f-4817-9487-14ba2f0e98ed?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Cari Buku",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://openlibrary.org/search.json?q=flutter&limit=5&fields=key,title,author_name,first_publish_year,cover_i,edition_count",
+          "protocol": "https",
+          "host": [
+            "openlibrary",
+            "org"
+          ],
+          "path": [
+            "search.json"
+          ],
+          "query": [
+            {
+              "key": "q",
+              "value": "flutter"
+            },
+            {
+              "key": "limit",
+              "value": "5"
+            },
+            {
+              "key": "fields",
+              "value": "key,title,author_name,first_publish_year,cover_i,edition_count"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Cari Tanpa Hasil",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://openlibrary.org/search.json?q=zzzxqjkvv&limit=5",
+          "protocol": "https",
+          "host": [
+            "openlibrary",
+            "org"
+          ],
+          "path": [
+            "search.json"
+          ],
+          "query": [
+            {
+              "key": "q",
+              "value": "zzzxqjkvv"
+            },
+            {
+              "key": "limit",
+              "value": "5"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Detail Buku",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://openlibrary.org/works/OL27448W.json",
+          "protocol": "https",
+          "host": [
+            "openlibrary",
+            "org"
+          ],
+          "path": [
+            "works",
+            "OL27448W.json"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
