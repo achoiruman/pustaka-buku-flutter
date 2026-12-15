@@ -8,17 +8,17 @@ Aplikasi Flutter untuk menjelajahi dan mencari buku memakai REST API Open Librar
 
 | | |
 |---|---|
-| Mata kuliah | [nama mata kuliah] |
-| Kelas | [kelas] |
-| Dosen | [nama dosen] |
+| Mata kuliah | Mobile Programming |
+| Kelas | Mitra - D |
+| Dosen | Ir. Sri Mulyono, M.Eng |
 
 ### Anggota kelompok
 
-| No | Nama | NIM | Peran |
-|---|---|---|---|
-| 1 | [nama] | [NIM] | [misalnya: model dan service] |
-| 2 | [nama] | [NIM] | [misalnya: tampilan katalog] |
-| 3 | [nama] | [NIM] | [misalnya: Postman dan dokumentasi] |
+| No | Nama |
+|---|-----------|
+| 1 | Ahmad Choiruman Q |
+| 2 | Hendro | 
+| 3 | Malika Larasati Dian R |
 
 ## Fitur
 
